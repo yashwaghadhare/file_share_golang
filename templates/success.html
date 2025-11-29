@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Link Ready</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<button id="themeToggle" class="theme-toggle" type="button">🌙</button>
+
+<div class="center-container">
+
+    <div class="glass-card success-card">
+
+        <h1 class="title">
+            <img src="/static/imgs/link.svg" class="icon-title" alt="">
+            Link Generated
+        </h1>
+
+        <p class="subtitle">Share this link and password to access your encrypted files.</p>
+
+        <div class="qr-section">
+            <p class="qr-label">Scan QR to open</p>
+            <div id="qrcode" class="qr-box"></div>
+        </div>
+
+        <p class="note">This link is valid for 24 hours.</p>
+
+        <div style="display:flex; justify-content:center; margin-top:14px;">
+            <button class="copy-btn-large" onclick="copyLink()">Copy Link</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="/static/app.js"></script>
+
+<script>
+let fullLink = "";
+
+(function () {
+    const relative = `{{ .URL }}`;
+    fullLink = window.location.origin + relative;
+
+    new QRCode(document.getElementById("qrcode"), {
+        text: fullLink,
+        width: 150,
+        height: 150,
+    });
+})();
+
+function copyLink() {
+    navigator.clipboard.writeText(fullLink);
+}
+</script>
+
+</body>
+</html>

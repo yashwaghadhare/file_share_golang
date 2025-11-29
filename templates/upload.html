@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure File Share</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<button id="themeToggle" class="theme-toggle" type="button">🌙</button>
+
+<div class="center-container">
+
+    <div class="glass-card">
+
+        <h1 class="title">
+            <img src="/static/imgs/share.svg" class="icon-title" alt="">
+            Secure File Share
+        </h1>
+
+        <p class="subtitle">Upload multiple files, encrypt with a password, share one secure link.</p>
+
+        <form id="uploadForm" action="/upload" method="post" enctype="multipart/form-data">
+
+            <label class="label">Files</label>
+
+            <div id="dropzone" class="dropzone">
+                <p id="dropzoneText">Drag & drop files here, or click to browse</p>
+                <input type="file" id="files" name="files" class="input-file-hidden" multiple required>
+            </div>
+
+            <label class="label">Encryption Password</label>
+            <input type="password" id="password" name="password" class="input-text" required>
+
+            <p class="note">Links are valid for 24 hours • Executable files are blocked</p>
+
+            <div id="progressContainer" class="progress-container hidden">
+                <div class="progress-bar" id="progressBar"></div>
+                <span class="progress-text" id="progressText">0%</span>
+            </div>
+
+            <button type="submit" class="btn-primary">Upload & Generate Link</button>
+        </form>
+    </div>
+
+</div>
+
+<div id="loadingOverlay" class="loading-overlay hidden">
+    <div class="spinner"></div>
+    <p>Uploading & Encrypting...</p>
+</div>
+
+<script src="/static/app.js"></script>
+
+</body>
+</html>
