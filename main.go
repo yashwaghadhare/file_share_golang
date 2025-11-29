@@ -299,7 +299,7 @@ func fileHandler(w http.ResponseWriter, r *http.Request) {
 func validateFile(h *multipart.FileHeader) error {
 	ext := strings.ToLower(filepath.Ext(h.Filename))
 	if bannedExt[ext] {
-		return fmt.Errorf("Executable file types are blocked")
+		return fmt.Errorf("executable file types are blocked")
 	}
 	return nil
 }
